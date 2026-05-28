@@ -1,0 +1,31 @@
+image_path,group,manipulation,expected_valid,rules_must_fail,rules_must_pass,notes
+# ── Genuine (baseline — all should pass) ─────────────────────────────────────
+tests/genuine_001.png,genuine,none,True,,"MRZ Line Length|MRZ Line 1 Prefix|MRZ Passport No. Check Digit|MRZ Date of Birth Check Digit|MRZ Expiry Date Check Digit|Passport Number Format|Passport Number Consistency|Sex Field|Date Ordering",Unmodified original passport (used as baseline)
+# ── MRZ high-risk tampering ───────────────────────────────────────────────────
+tests/mrz_line_short.png,high_risk,mrz_line_truncated,False,MRZ Line Length,,PS: erase 1–2 characters from the end of MRZ line 1 (erase pixels too)
+tests/mrz_wrong_prefix.png,high_risk,mrz_prefix_not_grc,False,MRZ Line 1 Prefix,,PS: change P<GRC at the start of MRZ line 1 to P<CHN or P<USA
+tests/mrz_pno_checkdigit.png,high_risk,passport_no_checkdigit_mismatch,False,MRZ Passport No. Check Digit,,PS: change MRZ line 2 position 4 (5th digit of passport no.); leave check digit at position 9 unchanged
+tests/mrz_dob_checkdigit.png,high_risk,dob_checkdigit_mismatch,False,MRZ Date of Birth Check Digit,,PS: change MRZ line 2 position 15 (3rd digit of DOB); leave check digit at position 19 unchanged
+tests/mrz_expiry_checkdigit.png,high_risk,expiry_checkdigit_mismatch,False,MRZ Expiry Date Check Digit,,PS: change MRZ line 2 position 23 (3rd digit of expiry); leave check digit at position 27 unchanged
+# ── Passport number high-risk tampering ───────────────────────────────────────
+tests/pno_format_wrong.png,high_risk,passport_no_format_invalid,False,Passport Number Format,,PS: change info-page passport number to ABC123456 (3 letters + 6 digits — wrong format)
+tests/pno_inconsistent.png,high_risk,info_vs_mrz_inconsistent,False,Passport Number Consistency,,PS: change last 3 digits on info page only; leave MRZ unchanged
+# ── Basic field high-risk tampering ──────────────────────────────────────────
+tests/sex_invalid.png,high_risk,sex_field_invalid,False,Sex Field,,PS: change sex field M/F to A or Q
+tests/date_doi_after_doe.png,high_risk,issue_date_after_expiry,False,Date Ordering,,PS: set expiry date earlier than issue date (change both occurrences on info page)
+tests/date_dob_after_doi.png,high_risk,dob_after_issue_date,False,Date Ordering,,PS: set date of birth later than date of issue (change both occurrences on info page)
+tests/height_too_low.png,high_risk,height_too_low,False,Height Anomaly,,PS: change height to 0,30 (30 cm — clearly implausible)
+tests/height_too_high.png,high_risk,height_too_high,False,Height Anomaly,,PS: change height to 2,60 (260 cm — clearly implausible)
+# ── Boundary values (high-risk threshold — should pass) ──────────────────────
+tests/height_boundary_low.png,edge_case,height_exactly_at_lower_bound,True,,"Height Anomaly",PS: change height to 0,50 (50 cm — exactly at lower bound; should pass)
+tests/height_boundary_high.png,edge_case,height_exactly_at_upper_bound,True,,"Height Anomaly",PS: change height to 2,30 (230 cm — exactly at upper bound; should pass)
+# ── Medium-risk tampering ─────────────────────────────────────────────────────
+tests/validity_4years.png,medium_risk,validity_non_standard_period,True,Validity Period Length|Non-Standard Validity Period,,PS: set expiry = issue date + 4 years (4 yr is not a standard period); is_valid=True because both rules are warnings
+tests/validity_2years.png,medium_risk,validity_2_years_non_adult,True,Validity Period Length,,PS: set expiry = issue date + 2 years (2 yr is in the standard set; Rule 12 passes; but does not meet 5-yr adult requirement)
+tests/nationality_mismatch.png,medium_risk,nationality_mismatch,True,Nationality vs Issuing Country,,PS: change nationality text on info page to CHINESE or TURKISH; leave MRZ country code GRC unchanged
+# ── Low-risk records ──────────────────────────────────────────────────────────
+tests/minor_independent.png,low_risk,minor_independent_passport,True,Minor Independent Passport,,PS: set date of birth = issue date − 12 years (age 12 at issue); also update MRZ DOB and its check digit
+tests/old_passport.png,low_risk,passport_overdue_for_renewal,True,Passport Overdue for Renewal,,PS: set issue date to 10 years ago; also update MRZ expiry-related fields
+# ── Multi-rule tampering ──────────────────────────────────────────────────────
+tests/multi_pno_nationality.png,multi,passport_no_format_and_nationality_mismatch,True,Passport Number Format|Nationality vs Issuing Country,,PS: simultaneously change info-page passport number format + nationality text
+tests/multi_mrz_date.png,multi,mrz_checkdigit_and_date_conflict,False,MRZ Passport No. Check Digit|Date Ordering,,PS: change MRZ passport number and also set expiry earlier than issue date

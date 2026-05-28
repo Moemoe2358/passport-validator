@@ -1,0 +1,6 @@
+image_path,group,manipulation,expected_valid,rules_must_fail,rules_must_pass,notes
+tests/images/pass-gr-inside.png,genuine,none,True,,MRZ Line Length|MRZ Line 1 Prefix|MRZ Passport No. Check Digit|MRZ Date of Birth Check Digit|MRZ Expiry Date Check Digit|Passport Number Format|Passport Number Consistency|Sex Field|Date Ordering,Greek passport sample with all fields complete and clear
+tests/images/image2.jpg,genuine,none,True,,MRZ Line Length|MRZ Line 1 Prefix|Passport Number Format|Sex Field|Date Ordering,Fields normal; only low-risk flags expected (passport age)
+tests/images/34605215_857540444454716_5848631239556202496_n.jpg,genuine,none,True,,,Assumed genuine; MRZ line length of 43 may be OCR noise
+tests/images/big_0464e2d45a0cfbb6ebd03b62809500bb.jpg,high_risk,date_anomaly,False,Date Ordering,,Expiry year read as 1933; date ordering clearly wrong
+tests/images/images.jpeg,high_risk,mrz_truncated,False,MRZ Line Length,,MRZ line 2 is only 43 chars; multiple check-digit rules cascade

@@ -1,0 +1,1 @@
+tests/images/pass-gr-inside.png

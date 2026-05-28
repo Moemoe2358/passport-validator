@@ -1,0 +1,10 @@
+# Greek passport OCR + validation project dependencies
+# Install: pip install -r requirements.txt
+
+# [Migration] Replace with the target platform's SDK package:
+#   OpenAI:        openai>=1.0.0
+#   Google Gemini: google-generativeai>=0.5.0
+anthropic>=0.40.0
+
+# Load environment variables from .env (works for all platforms — no changes needed)
+python-dotenv>=1.0.0

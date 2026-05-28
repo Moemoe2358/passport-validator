@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Experiment outputs (large, auto-generated)
+experiments/
+
+# Pipeline outputs
+results.csv
+evaluation_results.csv
+evaluation_report.txt
+evaluation_summary.json
